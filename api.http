@@ -1,0 +1,5 @@
+### Hello World
+GET http://localhost:8000/
+
+### Get Item
+GET http://localhost:8000/items/1?q=test
