@@ -1,0 +1,30 @@
+### Upload File
+POST http://localhost:8000/upload/file
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Authorization: Bearer {{access_token}}
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="test.txt"
+Content-Type: text/plain
+
+This is a test file.
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Upload Image
+POST http://localhost:8000/upload/image
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Authorization: Bearer {{access_token}}
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="test.jpg"
+Content-Type: image/jpeg
+
+< ./test.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Get File
+GET http://localhost:8000/upload/file/{{unique_filename}}
+
+### Delete File
+DELETE http://localhost:8000/upload/file/{{unique_filename}}
+Authorization: Bearer {{access_token}}

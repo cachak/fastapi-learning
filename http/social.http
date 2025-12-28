@@ -1,0 +1,8 @@
+### Twitter OAuth Login
+GET http://localhost:8000/auth/social/twitter/login
+
+### Facebook OAuth Login
+GET http://localhost:8000/auth/social/facebook/login
+
+### Note: The OAuth flows require browser interaction and cannot be tested directly with HTTP client.
+### You need to open the login URLs in a browser and follow the authentication flow.

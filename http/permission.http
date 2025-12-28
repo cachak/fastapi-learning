@@ -1,0 +1,23 @@
+### Create Permission
+POST http://localhost:8000/permissions/
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "user:read",
+  "description": "Read user information",
+  "resource": "user",
+  "action": "read"
+}
+
+### Get Permissions
+GET http://localhost:8000/permissions/
+Authorization: Bearer {{access_token}}
+
+### Get All Users (Admin Only)
+GET http://localhost:8000/admin/users/
+Authorization: Bearer {{access_token}}
+
+### Delete User (Admin Only)
+DELETE http://localhost:8000/admin/users/2
+Authorization: Bearer {{access_token}}

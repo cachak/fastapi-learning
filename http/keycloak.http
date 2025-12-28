@@ -1,0 +1,8 @@
+### Keycloak OAuth Login
+GET http://localhost:8000/auth/keycloak/login
+
+### Get Keycloak Roles
+GET http://localhost:8000/auth/keycloak/roles
+
+### Note: The Keycloak OAuth flow requires browser interaction and cannot be tested directly with HTTP client.
+### You need to open the login URL in a browser and follow the authentication flow.

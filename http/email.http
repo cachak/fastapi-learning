@@ -1,0 +1,23 @@
+### Send Welcome Email
+POST http://localhost:8000/email/welcome
+Content-Type: application/json
+
+{
+  "to_email": "user@example.com",
+  "user_name": "John Doe"
+}
+
+### Send Password Reset Email
+POST http://localhost:8000/email/password-reset
+Content-Type: application/json
+
+{
+  "to_email": "user@example.com",
+  "reset_token": "abc123def456"
+}
+
+### Call External API
+GET http://localhost:8000/external-api/users/1
+
+### Call SOAP Service
+GET http://localhost:8000/soap/country-name/US

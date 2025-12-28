@@ -1,0 +1,39 @@
+### Create Blog
+POST http://localhost:8000/blogs/
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "title": "My First Blog",
+  "content": "This is the content of my first blog post.",
+  "is_published": false
+}
+
+### Get Blogs
+GET http://localhost:8000/blogs/
+
+### Get My Blogs
+GET http://localhost:8000/blogs/my
+Authorization: Bearer {{access_token}}
+
+### Get Blog by ID
+GET http://localhost:8000/blogs/1
+
+### Update Blog
+PUT http://localhost:8000/blogs/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "title": "Updated Blog Title",
+  "content": "This is the updated content of my blog post.",
+  "is_published": true
+}
+
+### Publish Blog
+POST http://localhost:8000/blogs/1/publish
+Authorization: Bearer {{access_token}}
+
+### Delete Blog
+DELETE http://localhost:8000/blogs/1
+Authorization: Bearer {{access_token}}

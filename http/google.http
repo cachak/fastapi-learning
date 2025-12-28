@@ -1,0 +1,5 @@
+### Google OAuth Login
+GET http://localhost:8000/auth/google/login
+
+### Note: The Google OAuth flow requires browser interaction and cannot be tested directly with HTTP client.
+### You need to open the login URL in a browser and follow the authentication flow.

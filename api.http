@@ -3,3 +3,74 @@ GET http://localhost:8000/
 
 ### Get Item
 GET http://localhost:8000/items/1?q=test
+
+### Create User
+POST http://localhost:8000/users/
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "full_name": "John Doe"
+}
+
+### Get Users
+GET http://localhost:8000/users/
+
+### Get User by ID
+GET http://localhost:8000/users/1
+
+### Update User
+PUT http://localhost:8000/users/1
+Content-Type: application/json
+
+{
+  "full_name": "John Updated"
+}
+
+### Delete User
+DELETE http://localhost:8000/users/1
+
+
+
+### Create User
+POST http://localhost:8000/users/
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "full_name": "John Doe"
+}
+
+### Get Users
+GET http://localhost:8000/users/
+
+### Get User by ID
+GET http://localhost:8000/users/1
+
+### Create Role
+POST http://localhost:8000/roles/
+Content-Type: application/json
+
+{
+  "name": "admin",
+  "description": "Administrator role"
+}
+
+### Get Roles
+GET http://localhost:8000/roles/
+
+### Create Blog
+POST http://localhost:8000/blogs/
+Content-Type: application/json
+
+{
+  "title": "My First Blog",
+  "content": "This is the content of my first blog post.",
+  "author_id": 1
+}
+
+### Get Blogs
+GET http://localhost:8000/blogs/
+
