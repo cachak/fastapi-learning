@@ -1,0 +1,46 @@
+### Get External User
+GET http://localhost:8000/external-api/users/1
+Authorization: Bearer {{access_token}}
+
+### Create External User
+POST http://localhost:8000/external-api/users
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "phone": "123-456-7890"
+}
+
+### Update External User
+PUT http://localhost:8000/external-api/users/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "John Updated",
+  "phone": "987-654-3210"
+}
+
+### Delete External User
+DELETE http://localhost:8000/external-api/users/1
+Authorization: Bearer {{access_token}}
+
+### Get External Products
+GET http://localhost:8000/external-api/products?category=electronics&limit=10
+Authorization: Bearer {{access_token}}
+
+### Create External Order
+POST http://localhost:8000/external-api/orders
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "user_id": 1,
+  "items": [
+    {"product_id": 1, "quantity": 2},
+    {"product_id": 3, "quantity": 1}
+  ],
+  "shipping_address": "123 Main St, Anytown, USA"
+}

@@ -1,0 +1,40 @@
+### Get Country Name
+GET http://localhost:8000/soap/weather/country/US
+Authorization: Bearer {{access_token}}
+
+### Get Country Currency
+GET http://localhost:8000/soap/weather/currency/US
+Authorization: Bearer {{access_token}}
+
+### List Countries
+GET http://localhost:8000/soap/weather/countries
+Authorization: Bearer {{access_token}}
+
+### Process Payment
+POST http://localhost:8000/soap/payment/process
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "amount": 100.00,
+  "currency": "USD",
+  "card_number": "4111111111111111",
+  "expiry_month": "12",
+  "expiry_year": "2025",
+  "cvv": "123"
+}
+
+### Get Payment Status
+GET http://localhost:8000/soap/payment/status/12345
+Authorization: Bearer {{access_token}}
+
+### Refund Payment
+POST http://localhost:8000/soap/payment/refund
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "payment_id": "12345",
+  "amount": 50.00,
+  "reason": "Customer requested refund"
+}
