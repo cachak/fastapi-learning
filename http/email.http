@@ -1,23 +1,58 @@
+### Send Email
+POST http://localhost:8000/email/send
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "to_email": "recipient@example.com",
+  "subject": "Test Email",
+  "body": "This is a test email sent from FastAPI.",
+  "html_body": "<h1>Test Email</h1><p>This is a test email sent from FastAPI.</p>",
+  "is_html": true,
+  "cc": ["cc1@example.com", "cc2@example.com"],
+  "bcc": ["bcc1@example.com"]
+}
+
+### Send Bulk Email
+POST http://localhost:8000/email/send-bulk
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "to_emails": ["recipient1@example.com", "recipient2@example.com"],
+  "subject": "Bulk Test Email",
+  "body": "This is a bulk test email sent from FastAPI.",
+  "is_html": false
+}
+
 ### Send Welcome Email
 POST http://localhost:8000/email/welcome
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
-  "to_email": "user@example.com",
-  "user_name": "John Doe"
+  "to_email": "newuser@example.com",
+  "user_name": "New User"
 }
 
 ### Send Password Reset Email
 POST http://localhost:8000/email/password-reset
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "to_email": "user@example.com",
   "reset_token": "abc123def456"
 }
 
-### Call External API
-GET http://localhost:8000/external-api/users/1
+### Send Blog Notification
+POST http://localhost:8000/email/blog-notification
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
-### Call SOAP Service
-GET http://localhost:8000/soap/country-name/US
+{
+  "to_emails": ["subscriber1@example.com", "subscriber2@example.com"],
+  "blog_title": "My New Blog Post",
+  "blog_url": "https://example.com/blog/my-new-blog-post",
+  "author_name": "John Doe"
+}

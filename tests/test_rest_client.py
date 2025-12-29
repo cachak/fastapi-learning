@@ -2,7 +2,7 @@ import pytest
 from unittest.mock import patch, MagicMock
 from app.libraries.rest_client import RestClient, ExternalAPIClient
 
-def test_get_request():
+def test_rest_client_get():
     with patch('httpx.Client') as mock_client_class:
         mock_client = MagicMock()
         mock_client_class.return_value = mock_client
@@ -18,7 +18,7 @@ def test_get_request():
         assert result == {"id": 1, "name": "Test User"}
         mock_client.get.assert_called_once_with("https://api.example.com/users/1", params=None)
 
-def test_post_request():
+def test_rest_client_post():
     with patch('httpx.Client') as mock_client_class:
         mock_client = MagicMock()
         mock_client_class.return_value = mock_client
@@ -57,5 +57,23 @@ def test_external_api_client():
         # Verify the headers were set correctly
         mock_client_class.assert_called_once_with(
             base_url="https://api.example.com",
-            headers={"Authorization": "Bearer api_key_123"}
+            headers={"Authorization": "Bearer api_key_123"},
+            timeout=30.0
         )
+
+def test_external_api_client_context_manager():
+    with patch('httpx.Client') as mock_client_class:
+        mock_client = MagicMock()
+        mock_client_class.return_value = mock_client
+        
+        # Mock the response
+        mock_response = MagicMock()
+        mock_response.json.return_value = {"id": 1, "name": "Test User", "email": "test@example.com"}
+        mock_client.get.return_value = mock_response
+        
+        with ExternalAPIClient("api_key_123") as client:
+            result = client.get_user(1)
+        
+        assert result == {"id": 1, "name": "Test User", "email": "test@example.com"}
+        mock_client.get.assert_called_once_with("https://api.example.com/users/1")
+        mock_client.close.assert_called_once()

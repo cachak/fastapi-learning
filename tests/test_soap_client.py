@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
-from app.libraries.soap_client import SoapClient, WeatherSoapClient
+from app.libraries.soap_client import SoapClient, WeatherSoapClient, PaymentSoapClient
 
 def test_soap_client_initialization():
     with patch('zeep.Client') as mock_client:
@@ -46,3 +46,27 @@ def test_weather_soap_client():
         
         assert result == "United States"
         mock_service.assert_called_once_with(sCountryISOCode="US")
+
+def test_payment_soap_client():
+    with patch('zeep.Client') as mock_client_class:
+        mock_client = MagicMock()
+        mock_client_class.return_value = mock_client
+        
+        # Mock the service
+        mock_service = MagicMock()
+        mock_service.return_value = {"payment_id": "12345", "status": "success"}
+        mock_client.service = {"ProcessPayment": mock_service}
+        
+        client = PaymentSoapClient()
+        result = client.process_payment({
+            "amount": 100.00,
+            "currency": "USD",
+            "card_number": "4111111111111111"
+        })
+        
+        assert result == {"payment_id": "12345", "status": "success"}
+        mock_service.assert_called_once_with(
+            amount=100.00,
+            currency="USD",
+            card_number="4111111111111111"
+        )

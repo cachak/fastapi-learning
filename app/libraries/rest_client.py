@@ -1,12 +1,14 @@
 import httpx
 from typing import Dict, Any, Optional, List
 import json
+from app.core.config import settings
 
 class RestClient:
-    def __init__(self, base_url: str, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, base_url: str, headers: Optional[Dict[str, str]] = None, timeout: float = 30.0):
         self.base_url = base_url.rstrip('/')
         self.headers = headers or {}
-        self.client = httpx.Client(headers=self.headers)
+        self.timeout = timeout
+        self.client = httpx.Client(headers=self.headers, timeout=timeout)
 
     def get(self, endpoint: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         url = f"{self.base_url}/{endpoint.lstrip('/')}"
@@ -43,10 +45,14 @@ class RestClient:
 
 # Example usage
 class ExternalAPIClient(RestClient):
-    def __init__(self, api_key: str):
+    def __init__(self, api_key: str = None):
+        headers = {}
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
+        
         super().__init__(
-            base_url="https://api.example.com",
-            headers={"Authorization": f"Bearer {api_key}"}
+            base_url=settings.EXTERNAL_API_BASE_URL or "https://api.example.com",
+            headers=headers
         )
 
     def get_user(self, user_id: int) -> Dict[str, Any]:
@@ -60,3 +66,9 @@ class ExternalAPIClient(RestClient):
 
     def delete_user(self, user_id: int) -> Dict[str, Any]:
         return self.delete(f"users/{user_id}")
+
+    def get_products(self, params: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+        return self.get("products", params=params)
+
+    def create_order(self, order_data: Dict[str, Any]) -> Dict[str, Any]:
+        return self.post("orders", json_data=order_data)

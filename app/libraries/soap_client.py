@@ -1,6 +1,7 @@
 from zeep import Client, Settings
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 import os
+from app.core.config import settings
 
 class SoapClient:
     def __init__(self, wsdl_url: str, username: Optional[str] = None, password: Optional[str] = None):
@@ -9,10 +10,10 @@ class SoapClient:
         self.password = password
         
         # Configure settings
-        settings = Settings(strict=False, xml_huge_tree=True)
+        soap_settings = Settings(strict=False, xml_huge_tree=True)
         
         # Create client
-        self.client = Client(wsdl=wsdl_url, settings=settings)
+        self.client = Client(wsdl=wsdl_url, settings=soap_settings)
         
         # Set authentication if provided
         if username and password:
@@ -50,7 +51,7 @@ class SoapClient:
 class WeatherSoapClient(SoapClient):
     def __init__(self):
         super().__init__(
-            wsdl_url="http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso?WSDL"
+            wsdl_url=settings.WEATHER_SOAP_WSDL_URL or "http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso?WSDL"
         )
 
     def get_country_name(self, country_code: str) -> str:
@@ -61,3 +62,20 @@ class WeatherSoapClient(SoapClient):
 
     def list_of_countries_by_name(self) -> Dict[str, Any]:
         return self.call_service("ListOfCountryNamesByName")
+
+class PaymentSoapClient(SoapClient):
+    def __init__(self, username: str = None, password: str = None):
+        super().__init__(
+            wsdl_url=settings.PAYMENT_SOAP_WSDL_URL or "https://example.com/payment-service?wsdl",
+            username=username or settings.PAYMENT_SOAP_USERNAME,
+            password=password or settings.PAYMENT_SOAP_PASSWORD
+        )
+
+    def process_payment(self, payment_data: Dict[str, Any]) -> Dict[str, Any]:
+        return self.call_service("ProcessPayment", **payment_data)
+
+    def get_payment_status(self, payment_id: str) -> Dict[str, Any]:
+        return self.call_service("GetPaymentStatus", paymentId=payment_id)
+
+    def refund_payment(self, refund_data: Dict[str, Any]) -> Dict[str, Any]:
+        return self.call_service("RefundPayment", **refund_data)
